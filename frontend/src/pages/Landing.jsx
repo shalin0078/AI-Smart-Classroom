@@ -90,49 +90,60 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 sm:py-32">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
+      <section className="relative overflow-hidden py-24 sm:py-32">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM2MzY2ZjEiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="animate-fade-in">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-                <Sparkles className="w-4 h-4" />
-                AI-Powered Learning Platform
-              </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-6">
-                Transform Your
-                <span className="text-primary block">Classroom Experience</span>
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl">
-                Record lectures, auto-generate notes, create quizzes, track performance, and earn certificates—all powered by AI.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" onClick={login} className="rounded-full text-base" data-testid="hero-cta-btn">
-                  Start Learning Free
-                  <ChevronRight className="w-5 h-5 ml-2" />
-                </Button>
-                <Button size="lg" variant="outline" className="rounded-full text-base" data-testid="demo-btn">
-                  Watch Demo
-                </Button>
-              </div>
-              {/* Benefits list */}
-              <div className="mt-10 space-y-3">
-                {benefits.map((benefit, i) => (
-                  <div key={i} className="flex items-center gap-3 text-muted-foreground animate-fade-in" style={{ animationDelay: `${i * 0.1}s` }}>
-                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0" />
-                    <span>{benefit}</span>
-                  </div>
-                ))}
-              </div>
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8 animate-fade-in">
+              <Sparkles className="w-4 h-4" />
+              AI-Powered Learning Platform
             </div>
-            <div className="relative animate-fade-in stagger-2">
-              <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-3xl" />
-              <img
-                src="https://images.unsplash.com/photo-1589872880544-76e896b0592c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwc3R1ZGVudHMlMjBzdHVkeWluZyUyMGxhcHRvcCUyMG1vZGVybiUyMGxpYnJhcnl8ZW58MHx8fHwxNzY4ODEzMzM1fDA&ixlib=rb-4.1.0&q=85"
-                alt="Students studying in modern library"
-                className="relative rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]"
-              />
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white mb-6 animate-fade-in">
+              Transform Your
+              <span className="text-primary block mt-2">Classroom Experience</span>
+            </h1>
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl mx-auto animate-fade-in stagger-1">
+              Record lectures, auto-generate notes, create quizzes, track performance, and earn certificates—all powered by cutting-edge AI technology.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-fade-in stagger-2">
+              <Button size="lg" onClick={login} className="rounded-full text-base px-8 h-12" data-testid="hero-cta-btn">
+                Start Learning Free
+                <ChevronRight className="w-5 h-5 ml-2" />
+              </Button>
+              <Button size="lg" variant="outline" className="rounded-full text-base px-8 h-12" data-testid="demo-btn">
+                Watch Demo
+              </Button>
             </div>
+            
+            {/* Stats Row */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-border/50 animate-fade-in stagger-3">
+              {[
+                { value: '10K+', label: 'Active Students' },
+                { value: '500+', label: 'Lectures Processed' },
+                { value: '95%', label: 'Accuracy Rate' },
+                { value: '4.9', label: 'User Rating' },
+              ].map((stat, i) => (
+                <div key={i} className="text-center">
+                  <p className="text-3xl sm:text-4xl font-bold text-primary">{stat.value}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="py-16 border-y border-border/50 bg-muted/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap justify-center gap-x-12 gap-y-4">
+            {benefits.map((benefit, i) => (
+              <div key={i} className="flex items-center gap-2 text-muted-foreground">
+                <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0" />
+                <span className="text-sm font-medium">{benefit}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

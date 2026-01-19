@@ -1,0 +1,214 @@
+import React from 'react';
+import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
+import { Button } from '../components/ui/button';
+import { Card, CardContent } from '../components/ui/card';
+import {
+  GraduationCap,
+  Mic,
+  Brain,
+  Award,
+  Code2,
+  TrendingUp,
+  Users,
+  BookOpen,
+  ChevronRight,
+  Sun,
+  Moon,
+  Sparkles,
+  CheckCircle2,
+} from 'lucide-react';
+
+export default function Landing() {
+  const { login } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+
+  const features = [
+    {
+      icon: Mic,
+      title: 'Smart Lecture Recording',
+      description: 'Record lectures with one click. AI transcribes and structures content automatically.',
+    },
+    {
+      icon: Brain,
+      title: 'AI-Powered Notes',
+      description: 'Transform lectures into summaries, key points, and revision checklists instantly.',
+    },
+    {
+      icon: Award,
+      title: 'Auto Quiz Generation',
+      description: 'AI creates quizzes from lecture content. Track progress and identify weak areas.',
+    },
+    {
+      icon: Code2,
+      title: 'Coding Integration',
+      description: 'Link LeetCode, HackerRank & more. Get personalized problem recommendations.',
+    },
+    {
+      icon: TrendingUp,
+      title: 'Performance Analytics',
+      description: 'Track scores, streaks, and rankings. Visualize growth with detailed charts.',
+    },
+    {
+      icon: Users,
+      title: 'Role-Based Access',
+      description: 'Student, Teacher, and Admin dashboards tailored for each role.',
+    },
+  ];
+
+  const benefits = [
+    'Revise full lectures in under 10 minutes',
+    'AI-generated quizzes based on your weak topics',
+    'Digital certificates with QR verification',
+    'Multi-language support for notes',
+    'Real-time class and university rankings',
+  ];
+
+  return (
+    <div className="min-h-screen bg-background" data-testid="landing-page">
+      {/* Header */}
+      <header className="glass sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-primary/10">
+                <GraduationCap className="w-6 h-6 text-primary" />
+              </div>
+              <span className="font-bold text-lg tracking-tight">AI Smart Classroom</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <Button variant="ghost" size="icon" onClick={toggleTheme} className="rounded-full" data-testid="landing-theme-toggle">
+                {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+              </Button>
+              <Button onClick={login} data-testid="get-started-btn" className="rounded-full">
+                Get Started
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden py-20 sm:py-32">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="animate-fade-in">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+                <Sparkles className="w-4 h-4" />
+                AI-Powered Learning Platform
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-6">
+                Transform Your
+                <span className="text-primary block">Classroom Experience</span>
+              </h1>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl">
+                Record lectures, auto-generate notes, create quizzes, track performance, and earn certificates—all powered by AI.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" onClick={login} className="rounded-full text-base" data-testid="hero-cta-btn">
+                  Start Learning Free
+                  <ChevronRight className="w-5 h-5 ml-2" />
+                </Button>
+                <Button size="lg" variant="outline" className="rounded-full text-base" data-testid="demo-btn">
+                  Watch Demo
+                </Button>
+              </div>
+              {/* Benefits list */}
+              <div className="mt-10 space-y-3">
+                {benefits.map((benefit, i) => (
+                  <div key={i} className="flex items-center gap-3 text-muted-foreground animate-fade-in" style={{ animationDelay: `${i * 0.1}s` }}>
+                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0" />
+                    <span>{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative animate-fade-in stagger-2">
+              <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-3xl" />
+              <img
+                src="https://images.unsplash.com/photo-1589872880544-76e896b0592c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwc3R1ZGVudHMlMjBzdHVkeWluZyUyMGxhcHRvcCUyMG1vZGVybiUyMGxpYnJhcnl8ZW58MHx8fHwxNzY4ODEzMzM1fDA&ixlib=rb-4.1.0&q=85"
+                alt="Students studying in modern library"
+                className="relative rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 bg-muted/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-3">Features</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+              Everything You Need to Excel
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Our AI-powered platform brings together the best tools for modern education.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {features.map((feature, i) => (
+              <Card
+                key={i}
+                className="card-hover border-slate-200 dark:border-slate-800 animate-fade-in"
+                style={{ animationDelay: `${i * 0.1}s` }}
+                data-testid={`feature-card-${i}`}
+              >
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                    <feature.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-primary to-primary/80 text-white">
+            <BookOpen className="w-12 h-12 mx-auto mb-6 opacity-90" />
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Ready to Transform Your Learning?
+            </h2>
+            <p className="text-white/80 mb-8 max-w-xl mx-auto">
+              Join thousands of students and teachers using AI Smart Classroom to achieve their academic goals.
+            </p>
+            <Button
+              size="lg"
+              variant="secondary"
+              onClick={login}
+              className="rounded-full bg-white text-primary hover:bg-white/90"
+              data-testid="cta-btn"
+            >
+              Get Started Now
+              <ChevronRight className="w-5 h-5 ml-2" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <GraduationCap className="w-5 h-5 text-primary" />
+              <span className="font-semibold">AI Smart Classroom</span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              © 2025 AI Smart Classroom. Built for the future of education.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

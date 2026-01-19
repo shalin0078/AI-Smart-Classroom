@@ -149,10 +149,10 @@ export default function Landing() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-3">Features</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">Features</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
               Everything You Need to Excel
             </h2>
@@ -160,20 +160,20 @@ export default function Landing() {
               Our AI-powered platform brings together the best tools for modern education.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, i) => (
               <Card
                 key={i}
-                className="card-hover border-slate-200 dark:border-slate-800 animate-fade-in"
+                className="group relative overflow-hidden border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all duration-300 animate-fade-in"
                 style={{ animationDelay: `${i * 0.1}s` }}
                 data-testid={`feature-card-${i}`}
               >
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                    <feature.icon className="w-6 h-6 text-primary" />
+                <CardContent className="p-8">
+                  <div className="w-14 h-14 rounded-2xl bg-primary/10 group-hover:bg-primary group-hover:scale-110 flex items-center justify-center mb-6 transition-all duration-300">
+                    <feature.icon className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}

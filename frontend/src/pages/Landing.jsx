@@ -182,26 +182,30 @@ export default function Landing() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20">
+      <section className="py-24 bg-muted/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-primary to-primary/80 text-white">
-            <BookOpen className="w-12 h-12 mx-auto mb-6 opacity-90" />
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-              Ready to Transform Your Learning?
-            </h2>
-            <p className="text-white/80 mb-8 max-w-xl mx-auto">
-              Join thousands of students and teachers using AI Smart Classroom to achieve their academic goals.
-            </p>
-            <Button
-              size="lg"
-              variant="secondary"
-              onClick={login}
-              className="rounded-full bg-white text-primary hover:bg-white/90"
-              data-testid="cta-btn"
-            >
-              Get Started Now
-              <ChevronRight className="w-5 h-5 ml-2" />
-            </Button>
+          <div className="relative p-12 sm:p-16 rounded-3xl bg-slate-900 dark:bg-slate-800 overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
+            <div className="relative">
+              <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center mx-auto mb-8">
+                <BookOpen className="w-8 h-8 text-primary" />
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-white">
+                Ready to Transform Your Learning?
+              </h2>
+              <p className="text-slate-400 mb-10 max-w-xl mx-auto text-lg">
+                Join thousands of students and teachers using AI Smart Classroom to achieve their academic goals.
+              </p>
+              <Button
+                size="lg"
+                onClick={login}
+                className="rounded-full px-10 h-14 text-base bg-primary hover:bg-primary/90"
+                data-testid="cta-btn"
+              >
+                Get Started Now
+                <ChevronRight className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
           </div>
         </div>
       </section>

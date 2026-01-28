@@ -251,7 +251,7 @@ export default function Certificates() {
                       Verify
                     </a>
                   </Button>
-                  <Button size="sm" className="flex-1" data-testid={`download-cert-${i}`}>
+                  <Button size="sm" className="flex-1" onClick={() => downloadCertificate(cert)} data-testid={`download-cert-${i}`}>
                     <Download className="w-3 h-3 mr-1" />
                     Download
                   </Button>

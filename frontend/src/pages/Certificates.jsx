@@ -22,6 +22,92 @@ import { toast } from 'sonner';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+const downloadCertificate = (cert) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 850;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 1200, 850);
+
+  // Border
+  ctx.strokeStyle = '#4f46e5';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(30, 30, 1140, 790);
+
+  // Inner border
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(50, 50, 1100, 750);
+
+  // Header decoration
+  ctx.fillStyle = '#4f46e5';
+  ctx.beginPath();
+  ctx.arc(600, 120, 50, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Award icon (simplified)
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 40px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('★', 600, 135);
+
+  // Title
+  ctx.fillStyle = '#4f46e5';
+  ctx.font = 'bold 48px Georgia';
+  ctx.fillText('CERTIFICATE', 600, 220);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '24px Georgia';
+  ctx.fillText('OF COMPLETION', 600, 260);
+
+  // Recipient
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '20px Arial';
+  ctx.fillText('This is to certify that', 600, 330);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 42px Georgia';
+  ctx.fillText(cert.user_name || 'Student Name', 600, 390);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '20px Arial';
+  ctx.fillText('has successfully completed the course', 600, 450);
+
+  ctx.fillStyle = '#10b981';
+  ctx.font = 'bold 32px Georgia';
+  ctx.fillText(cert.course_name || 'AI Smart Classroom Course', 600, 510);
+
+  // Scores
+  ctx.fillStyle = '#64748b';
+  ctx.font = '18px Arial';
+  ctx.fillText(`Academic Score: ${Math.round(cert.academic_score || 0)}%  |  Coding Score: ${Math.round(cert.coding_score || 0)}  |  Rank: #${cert.overall_rank || '-'}`, 600, 580);
+
+  // Date
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '18px Arial';
+  ctx.fillText(`Issued on: ${new Date(cert.issued_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`, 600, 650);
+
+  // Verification
+  ctx.fillStyle = '#4f46e5';
+  ctx.font = '14px monospace';
+  ctx.fillText(`Verification ID: ${cert.verification_code}`, 600, 720);
+
+  // Footer
+  ctx.fillStyle = '#475569';
+  ctx.font = '16px Arial';
+  ctx.fillText('AI Smart Classroom', 600, 780);
+
+  // Download
+  const link = document.createElement('a');
+  link.download = `certificate-${cert.verification_code}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  toast.success('Certificate downloaded!');
+};
+
 export default function Certificates() {
   const { user } = useAuth();
   const [certificates, setCertificates] = useState([]);

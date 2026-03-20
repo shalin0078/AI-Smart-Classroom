@@ -83,3 +83,10 @@ frontend/node_modules/.cache/default-development/5.pack
 frontend/node_modules/.cache/default-development/7.pack
 frontend/node_modules/.cache/default-development/8.pack
 files/frontend/node_modules/.cache/default-development/8.pack
+-e 
+# Environment files
+*.env
+*.env.*
+all/frontend/node_modules/.cache/default-development/1.pack
+all/files/frontend/node_modules/.cache/default-development/8.pack
+frontend/node_modules/.cache/default-development/1.pack

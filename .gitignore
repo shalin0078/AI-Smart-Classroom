@@ -90,3 +90,7 @@ files/frontend/node_modules/.cache/default-development/8.pack
 all/frontend/node_modules/.cache/default-development/1.pack
 all/files/frontend/node_modules/.cache/default-development/8.pack
 frontend/node_modules/.cache/default-development/1.pack
+-e 
+# Environment files
+*.env
+*.env.*
